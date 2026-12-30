@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LEAFORA | <%= product.name %></title>
+    <link rel="stylesheet" href="/css/productdetail.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <header class="navbar">
+        <a href="/" class="logo">🌿 LEAFORA</a>
+
+        <nav class="nav-links">
+            <a href="/">Home</a>
+            <a href="/categories">Categories</a>
+            <a href="/#trendy">Trendy Plants</a>
+            <a href="/#top-selling">Top Selling</a>
+            <a href="/#reviews">Reviews</a>
+        </nav>
+
+        <div class="nav-actions">
+            <a href="/cart" class="nav-icon">🛒 <span id="cartCount">0</span></a>
+            <a href="/logout" class="logout-btn">Logout</a>
+        </div>
+    </header>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <a href="/">Home</a> / 
+        <a href="/categories">Categories</a> / 
+        <span><%= product.name %></span>
+    </div>
+
+    <!-- Product Detail -->
+    <section class="product-detail">
+
+        <!-- LEFT: Image Gallery -->
+        <div class="detail-gallery">
+            <div class="detail-image">
+                <img src="<%= product.image %>" alt="<%= product.name %>" id="mainImage">
+                <span class="detail-tag"><%= product.tag %></span>
+
+                <% const allImages = [product.image, ...(product.images || [])]; %>
+                <% if (allImages.length > 1) { %>
+                    <button type="button" class="img-arrow left" onclick="prevImage()">‹</button>
+                    <button type="button" class="img-arrow right" onclick="nextImage()">›</button>
+                <% } %>
+            </div>
+
+            <% if (allImages.length > 1) { %>
+                <div class="thumb-row">
+                    <% allImages.forEach((img, i) => { %>
+                        <img src="<%= img %>" alt="angle <%= i + 1 %>"
+                             class="thumb <%= i === 0 ? 'active' : '' %>"
+                             onclick="setImage(<%= i %>, this)">
+                    <% }) %>
+                </div>
+            <% } %>
+        </div>
+
+        <!-- RIGHT: Info -->
+        <div class="detail-info">
+
+            <p class="detail-category"><%= product.category %></p>
+
+            <h1><%= product.name %></h1>
+
+            <div class="detail-price">₹<%= product.price %></div>
+
+            <p class="detail-desc">
+                <%= product.description || (product.name + ' — handpicked by LEAFORA and delivered with care to keep your home green and fresh.') %>
+            </p>
+
+            <p class="stock-status <%= (product.availability === 'Out of Stock') ? 'out' : 'in' %>">
+                <%= product.availability || 'In Stock' %>
+            </p>
+
+            <!-- Quantity -->
+            <div class="qty-wrap">
+                <label>Quantity</label>
+                <div class="qty-box">
+                    <button type="button" onclick="changeQty(-1)">−</button>
+                    <input type="text" id="qtyInput" value="1" readonly>
+                    <button type="button" onclick="changeQty(1)">+</button>
+                </div>
+            </div>
+
+            <!-- Buttons -->
+            <div class="detail-actions">
+                <button class="btn-primary" onclick="addToCartWithQty()">
+                    Add to Cart
+                </button>
+                <button class="btn-secondary" onclick="buyNow()">
+                    Buy Now
+                </button>
+            </div>
+
+            <!-- Info cards -->
+            <div class="detail-cards">
+                <div class="info-card">
+                    <span>🚚</span>
+                    <div>
+                        <strong>Fast Delivery</strong>
+                        <small>Free insured courier · 3–5 business days</small>
+                    </div>
+                </div>
+                <div class="info-card">
+                    <span>🌱</span>
+                    <div>
+                        <strong>Healthy Roots Guarantee</strong>
+                        <small>Nursery-packed with 30-day plant care support</small>
+                    </div>
+                </div>
+                <div class="info-card">
+                    <span>↩️</span>
+                    <div>
+                        <strong>7-Day Return Window</strong>
+                        <small>Complimentary pickup if the plant arrives damaged</small>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Similar Products -->
+    <section class="similar-section">
+        <p class="similar-tag">YOU MAY ALSO LIKE</p>
+        <h2>Similar Products</h2>
+
+        <div class="similar-grid">
+            <% if (similarProducts && similarProducts.length > 0) { %>
+                <% similarProducts.forEach(item => { %>
+                    <a href="/product/<%= item._id %>" class="similar-card">
+                        <div class="similar-img">
+                            <img src="<%= item.image %>" alt="<%= item.name %>">
+                        </div>
+                        <h4><%= item.name %></h4>
+                        <strong>₹<%= item.price %></strong>
+                    </a>
+                <% }) %>
+            <% } else { %>
+                <p style="color:#879487;">No similar products found.</p>
+            <% } %>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer-section">
+        <div class="footer-bottom">
+            <p>© 2026 LEAFORA. All Rights Reserved.</p>
+            <p>Made with care for nature.</p>
+        </div>
+    </footer>
+
+    <script>
+        let qty = 1;
+        let currentImageIndex = 0;
+
+        const productData = {
+            id: '<%= product._id %>',
+            name: '<%= product.name %>',
+            price: <%= product.price %>
+        };
+
+        function changeQty(delta) {
+            qty = Math.max(1, qty + delta);
+            document.getElementById('qtyInput').value = qty;
+        }
+
+        function addToCartWithQty() {
+            let cart = JSON.parse(localStorage.getItem('leaforaCart')) || [];
+
+            const existing = cart.find(item => item.id === productData.id);
+            if (existing) {
+                existing.qty += qty;
+            } else {
+                cart.push({
+                    id: productData.id,
+                    name: productData.name,
+                    price: productData.price,
+                    qty: qty
+                });
+            }
+
+            localStorage.setItem('leaforaCart', JSON.stringify(cart));
+            updateCartCount();
+            alert(`${productData.name} (×${qty}) added to cart! 🛒`);
+        }
+
+        function buyNow() {
+            addToCartWithQty();
+            window.location.href = '/cart';
+        }
+
+        function updateCartCount() {
+            const cart = JSON.parse(localStorage.getItem('leaforaCart')) || [];
+            const total = cart.reduce((sum, item) => sum + item.qty, 0);
+            const el = document.getElementById('cartCount');
+            if (el) el.textContent = total;
+        }
+
+        updateCartCount();
+    </script>
+
+    <% if (typeof allImages !== 'undefined' || true) { %>
+    <script>
+        const galleryImages = <%- JSON.stringify([product.image, ...(product.images || [])]) %>;
+
+        function setImage(index, thumb) {
+            currentImageIndex = index;
+            document.getElementById('mainImage').src = galleryImages[index];
+
+            document.querySelectorAll('.thumb').forEach(t => t.classList.remove('active'));
+            if (thumb) thumb.classList.add('active');
+        }
+
+        function nextImage() {
+            currentImageIndex = (currentImageIndex + 1) % galleryImages.length;
+            document.getElementById('mainImage').src = galleryImages[currentImageIndex];
+            document.querySelectorAll('.thumb').forEach((t, i) =>
+                t.classList.toggle('active', i === currentImageIndex));
+        }
+
+        function prevImage() {
+            currentImageIndex = (currentImageIndex - 1 + galleryImages.length) % galleryImages.length;
+            document.getElementById('mainImage').src = galleryImages[currentImageIndex];
+            document.querySelectorAll('.thumb').forEach((t, i) =>
+                t.classList.toggle('active', i === currentImageIndex));
+        }
+    </script>
+    <% } %>
+
+</body>
+</html>

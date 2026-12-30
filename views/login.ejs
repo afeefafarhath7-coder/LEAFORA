@@ -1,0 +1,156 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | LEAFORA</title>
+    <link rel="stylesheet" href="/css/login.css">
+</head>
+
+<body>
+
+<div class="page-container">
+
+    <!-- Header -->
+    <header class="navbar">
+
+        <a href="/" class="logo">
+            <span class="logo-icon">🌿</span>
+            LEAFORA
+        </a>
+
+        <nav>
+            <a href="/">Home</a>
+            <a href="/products">Shop</a>
+            <a href="/about">About</a>
+            <a href="/contact">Contact</a>
+        </nav>
+
+        <div class="nav-actions">
+            <a href="/" class="home-icon">Home</a>
+            <a href="/signup" class="login-btn">Sign Up</a>
+        </div>
+
+    </header>
+
+
+    <!-- Main Section -->
+    <main class="login-main">
+
+        <!-- Picture Section -->
+        <section class="visual-section">
+
+            <div class="plant-image">
+
+                <img src="/images/login.jpg" alt="Green Plants">
+
+                <div class="grower-card">
+
+                    <span class="grower-label">WELCOME BACK</span>
+
+                    <h3>Reconnect with Nature</h3>
+
+                    <p>
+                        Your green journey continues here.
+                        Discover beautiful plants and bring
+                        nature closer to your home.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Login Form -->
+        <section class="form-section">
+
+            <div class="login-card">
+
+                <h1>Welcome Back</h1>
+
+                <p class="subtitle">
+                    Login to continue your green journey.
+                </p>
+
+                <form action="/login" method="POST">
+
+                    <div class="form-group">
+
+                        <label for="email">Email Address</label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="Enter your email"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="password">Password</label>
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Enter your password"
+                            required
+                        >
+
+                    </div>
+
+
+                    <button type="submit">
+                        Login <span>→</span>
+                    </button>
+
+                </form>
+<% if (error === 'invalid') { %>
+    <div class="error-message">
+        Invalid email or password. Please try again.
+    </div>
+<% } %>
+
+
+<p class="admin-link">
+    Are you an admin?
+    <a href="/admin/login">Admin Login</a>
+</p>
+
+
+
+                <p class="login-link">
+                    Don't have an account?
+                    <a href="/signup">Sign Up</a>
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="footer">
+
+        <p>© 2026 LEAFORA. Nature at Your Doorstep.</p>
+
+        <div>
+            <a href="/">Home</a>
+            <a href="/contact">Contact</a>
+        </div>
+
+    </footer>
+
+</div>
+
+</body>
+</html>

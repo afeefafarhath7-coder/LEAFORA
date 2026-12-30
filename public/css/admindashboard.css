@@ -1,0 +1,500 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #0b160d;
+    color: #f5f5f1;
+}
+
+.dashboard-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sidebar */
+
+.sidebar {
+    width: 240px;
+    background: #142217;
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+.logo {
+    font-family: Georgia, serif;
+    font-size: 25px;
+    font-weight: bold;
+    color: #a3dda1;
+    margin-bottom: 55px;
+}
+
+.menu-title {
+    font-size: 11px;
+    color: #829284;
+    letter-spacing: 1.5px;
+    margin-bottom: 18px;
+}
+
+.sidebar a {
+    display: block;
+    text-decoration: none;
+    color: #c4d0c5;
+    padding: 14px;
+    border-radius: 7px;
+    font-size: 14px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: #315c3c;
+    color: white;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    border-top: 1px solid #304333;
+    padding-top: 20px;
+}
+
+/* Main Content */
+
+.main-content {
+    flex: 1;
+    padding: 35px;
+    min-width: 0;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+}
+
+.topbar h1 {
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.topbar p {
+    color: #9eada0;
+    font-size: 14px;
+}
+
+.admin-label {
+    background: #1c3021;
+    color: #a3dda1;
+    padding: 11px 18px;
+    border-radius: 20px;
+    font-size: 13px;
+}
+
+/* Dashboard User Count */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+}
+.stats-card {
+    background: #142217;
+    border: 1px solid #304333;
+    border-radius: 12px;
+    padding: 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    max-width: 450px;
+}
+
+.stats-card p {
+    color: #aab9ac;
+    font-size: 14px;
+}
+
+.stats-card h2 {
+    font-size: 32px;
+    color: #a3dda1;
+    margin: 12px 0;
+}
+
+.stats-card span {
+    color: #829284;
+    font-size: 12px;
+}
+
+.stat-icon {
+    font-size: 35px;
+    background: #1c3021;
+    padding: 15px;
+    border-radius: 10px;
+}
+
+/* Users Section */
+
+.users-card {
+    background: #142217;
+    border: 1px solid #304333;
+    border-radius: 12px;
+    padding: 25px;
+    width: 100%;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.section-heading h2 {
+    font-size: 20px;
+    margin-bottom: 8px;
+}
+
+.section-heading p {
+    color: #9eada0;
+    font-size: 13px;
+}
+
+/* Add User Button */
+
+.add-btn {
+    display: inline-block;
+    background: #315c3c;
+    color: white;
+    text-decoration: none;
+    padding: 12px 18px;
+    border-radius: 7px;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.add-btn:hover {
+    background: #42764e;
+}
+
+/* Table */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+th {
+    background: #1c3021;
+    color: #a3dda1;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+th,
+td {
+    padding: 17px;
+    border-bottom: 1px solid #304333;
+}
+
+td {
+    color: #e1e9e1;
+    font-size: 14px;
+}
+
+tbody tr:hover {
+    background: #1c3021;
+}
+
+/* Sections */
+
+#dashboardSection,
+#usersSection {
+    width: 100%;
+}
+
+/* Responsive */
+
+@media (max-width: 650px) {
+
+    .dashboard-container {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+    }
+
+    .main-content {
+        padding: 20px;
+    }
+
+    .topbar {
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+    .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .stats-card {
+        max-width: 100%;
+    }
+}
+.search-box {
+    margin-bottom: 20px;
+}
+
+.search-box input {
+    width: 300px;
+    max-width: 100%;
+    padding: 12px 15px;
+    background: #0b160d;
+    border: 1px solid #304333;
+    border-radius: 7px;
+    color: #f5f5f1;
+    font-size: 14px;
+    outline: none;
+}
+
+.search-box input:focus {
+    border-color: #a3dda1;
+}
+
+.search-box input::placeholder {
+    color: #829284;
+}
+.edit-btn {
+    display: inline-block;
+    padding: 8px 16px;
+    background: #315c3c;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    font-size: 13px;
+}
+
+.edit-btn:hover {
+    background: #42764e;
+}
+
+.delete-btn {
+    padding: 8px 16px;
+    background: #a83232;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.delete-btn:hover {
+    background: #c94343;
+}
+.action-buttons {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.action-buttons form {
+    margin: 0;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.8);
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 9999;
+    overflow-y: auto;          /* 🆕 modal wrapper scroll */
+}
+
+.modal-content {
+    background: #142719;
+    border: 1px solid #315c3c;
+    border-radius: 16px;
+    padding: 30px;
+    width: 100%;
+    max-width: 520px;
+    max-height: 90vh;           /* 🆕 screen height-ൽ ഒതുങ്ങാൻ */
+    overflow-y: auto;           /* 🆕 content scroll ആകാൻ */
+    position: relative;
+}
+.modal-content::-webkit-scrollbar {
+    width: 6px;
+}
+
+.modal-content::-webkit-scrollbar-thumb {
+    background: #315c3c;
+    border-radius: 10px;
+}
+.modal-content h2 {
+    color: #f5f5f1;
+    margin-bottom: 20px;
+}
+
+.modal-content label {
+    display: block;
+    color: #f5f5f1;
+    margin: 12px 0 6px;
+}
+
+.modal-content input {
+    width: 100%;
+    padding: 12px;
+    background: #0b160d;
+    border: 1px solid #315c3c;
+    border-radius: 6px;
+    color: white;
+    margin-bottom: 12px;
+}
+
+.modal-content button {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.modal-content button[type="submit"] {
+    background: #315c3c;
+    color: white;
+}
+
+.modal-content button[type="button"] {
+    background: #555;
+    color: white;
+}
+
+.error-message {
+    color: #ff7777;
+    font-size: 14px;
+    margin: 10px 0;
+}
+
+/* Enhanced Table */
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #304333;
+    border-radius: 12px;
+}
+
+table {
+    width: 100%;
+    min-width: 750px;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+thead {
+    background: #203a27;
+}
+
+th {
+    padding: 18px;
+    color: #a3dda1;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+}
+
+td {
+    padding: 17px 18px;
+    border-bottom: 1px solid #304333;
+    color: #e1e9e1;
+    font-size: 14px;
+}
+
+tbody tr {
+    background: #142217;
+    transition: 0.2s;
+}
+
+tbody tr:hover {
+    background: #203a27;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* User Details */
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 600;
+}
+
+.user-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #315c3c;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+/* Role Badge */
+
+.role-badge {
+    background: #1c3021;
+    color: #a3dda1;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    text-transform: capitalize;
+}
+
+/* Empty Message */
+
+.empty-message {
+    text-align: center;
+    padding: 30px;
+    color: #9eada0;
+}
+
+/* Action Buttons */
+
+.action-buttons {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: nowrap;
+}
+
+.edit-btn,
+.delete-btn {
+    padding: 8px 13px;
+    font-size: 12px;
+    border-radius: 6px;
+}
+.product-thumb {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    object-fit: cover;
+    border: 1px solid #315c3c;
+}
